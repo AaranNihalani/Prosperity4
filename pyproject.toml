@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prosperity-toolkit"
+version = "0.1.0"
+description = "Local research and backtesting toolkit for IMC Prosperity."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "dash>=2.18",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "plotly>=5.24",
+  "jsonpickle>=3.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+prosperity = "prosperity.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["prosperity*"]
